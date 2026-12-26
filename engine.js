@@ -7,12 +7,12 @@ function analyze(input) {
       throw Error('Check the five fields on line '+(i+1))
     const issues=[]
     if(!reply.toLowerCase().includes(expected.toLowerCase())) issues.push('missing “'+expected+'”')
-    if(+tokens>+limit) issues.push((tokens-limit)+' tokens over')
+    if(+tokens>+limit) issues.push((tokens-limit)+((tokens-limit)===1?' token over':' tokens over'))
     total+=+tokens
     if(issues.length) failed++
     return (issues.length?'FAIL':'PASS')+'  '+name+'  '+issues.join(', ')
   })
-  return {status:failed?'Gate blocked':'Gate passed',failed,details:[lines.length-failed+' / '+lines.length+' passed',total+' tokens'],output:lines.join('\n\n')}
+  return {status:failed?'Gate blocked':'Gate passed',failed,details:[lines.length-failed+' / '+lines.length+' passed',total+(total===1?' token':' tokens')],output:lines.join('\n\n')}
 }
 
 if (typeof module !== 'undefined') module.exports = analyze
