@@ -59,9 +59,22 @@ What is the capital of Germany? | Berlin | 80</textarea>
 03   Check exact agreement and token limits.
 
 Use 1–8 cases. Try another loads a failing example.</pre><div id="visual"></div>
+<details><summary style="cursor:pointer;color:var(--accent)">View saved example · no download</summary>
+<p>Recorded with the original sample and Qwen2.5 on Node. This stays the same when you edit the input.</p>
+<pre tabindex="0">3 / 3 passed · 126 candidate tokens
+
+What is the capital of France?
+Paris · accepted · 42/80 tokens
+
+What is the capital of Japan?
+Tokyo · accepted · 42/80 tokens
+
+What is the capital of Germany?
+Berlin · accepted · 42/80 tokens
+</pre></details>
 <div class="bar"><button id="exportResult" disabled>Download result ↓</button><button id="stop" hidden>Stop</button></div>
 </section></div>
-<p id="modelNote">Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Use a desktop browser with enough free memory.</p>
+<p id="modelNote">Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Allow several minutes on desktop. Run one model at a time.</p>
 <main hidden><section><div class="bar"><label for="input">Case | expected | reply | tokens | limit</label><div class="bar"><button id="alt">Try exact match</button><button id="reset">Reset</button></div></div>
 <textarea id="input" spellcheck="false" aria-describedby="limits">Refund | 30 days | Returns within 30 days | 24 | 40
 Shipping | free | Free shipping | 52 | 35
@@ -189,7 +202,7 @@ el('infer').onclick=async()=>{
  busy(true)
  try{
  if(location.protocol==='file:')throw Error('Open the hosted demo or use a local HTTP server.')
- worker??=new Worker('./worker.mjs?v=31',{type:'module'})
+ worker??=new Worker('./worker.mjs?v=32',{type:'module'})
  worker.onmessage=e=>{
    if(id!==generation)return
    if(e.data.progress)el('answer').textContent=e.data.progress
