@@ -2,11 +2,21 @@
 
 # Gatecheck
 
-Compare recorded model replies with expected phrases and a per-case token budget.
+Generate answers, grade them with a second model call and check exact answers and token budgets.
 
 **[Open demo ↗](https://sbarrima2-ux.github.io/gatecheck/)** · [Sponsor this project](https://github.com/sbarrima2-ux/gatecheck/issues/new?title=Sponsorship%20inquiry&body=I%20would%20like%20to%20support%20Gatecheck.%20Please%20reply%20here.) · [Report a problem](https://github.com/sbarrima2-ux/gatecheck/issues/new)
 
-## Try it
+## Live regression gate
+
+Edit `prompt.txt` and `golden.txt` to run a candidate against up to eight short-answer cases. The same Qwen checkpoint makes separate candidate and judge calls. An exact check also has to pass. The CI job fails on any mismatch, case budget overrun, accuracy drop or aggregate token increase above 20% relative to `baseline.json`. Token counts use the tokenized prompt and decoded completion, including text after the first line. Judge tokens are reported separately. The initial three geography cases are a smoke suite. Review the example in ai.mjs before switching domains.
+
+Run `npm install --no-save --ignore-scripts @huggingface/transformers@3.8.1` then `node grade.mjs`. Inspect report.json locally or download the model report in Actions. Make model-gate a required check in repository settings to prevent merges on failure.
+
+**Qwen2.5 · first download ≈ 520 MB**. Model files load from Hugging Face and runtime files from jsDelivr. Inference runs here. Use a desktop browser with enough free memory.
+
+Select **Run model gate** to run the example. Try another loads a second case.
+
+## Quick mode
 
 Case | expected | reply | tokens | limit. Edit the built-in example, then select **Run checks**.
 
@@ -26,7 +36,7 @@ Run `node check.js cases.txt` to grade recorded outputs. Each line contains a na
 
 ## Develop
 
-Open `index.html` directly or serve the directory with `python3 -m http.server 8080`. The browser and tests share the same `analyze(input)` function in [engine.js](engine.js). Run `node test.js` with Node 22 or newer. No package installation or API key needed.
+Serve this directory with `python3 -m http.server 8080`. The browser and tests share the same `analyze(input)` function in [engine.js](engine.js). Run `node test.js` and `node ai.test.mjs` with Node 22 or newer. No package installation or API key needed.
 
 ## Support
 
@@ -35,3 +45,7 @@ Open `index.html` directly or serve the directory with `python3 -m http.server 8
 ## More tools
 
 [PromptVeil](https://sbarrima2-ux.github.io/promptveil/) · [RowMint](https://sbarrima2-ux.github.io/rowmint/) · [SourceNest](https://sbarrima2-ux.github.io/sourcenest/) · [Pairloom](https://sbarrima2-ux.github.io/pairloom/)
+
+### Model sources
+
+[Qwen2.5 0.5B Instruct](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) via [Transformers.js](https://huggingface.co/docs/transformers.js). Revisions are pinned in runtime.mjs. Model outputs can be wrong. Test with non-sensitive examples first.
