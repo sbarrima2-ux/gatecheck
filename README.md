@@ -6,6 +6,10 @@ Generate answers, grade them with a second model call and check exact answers an
 
 **[Open demo ↗](https://sbarrima2-ux.github.io/gatecheck/)** · [Sponsor this project](https://github.com/sbarrima2-ux/gatecheck/issues/new?title=Sponsorship%20inquiry&body=I%20would%20like%20to%20support%20Gatecheck.%20Please%20reply%20here.) · [Report a problem](https://github.com/sbarrima2-ux/gatecheck/issues/new)
 
+**[▶ Watch Gatecheck in 60 seconds](https://sbarrima2-ux.github.io/gatecheck/media/overview.mp4)** · [Download MP4](https://github.com/sbarrima2-ux/gatecheck/raw/refs/heads/main/media/overview.mp4)
+
+[![Play the narrated one-minute Gatecheck walkthrough](media/overview.jpg)](https://sbarrima2-ux.github.io/gatecheck/media/overview.mp4)
+
 ## Live regression gate
 
 Edit `prompt.txt` and `golden.txt` to run a candidate against up to eight short-answer cases. The same Qwen checkpoint makes separate candidate and judge calls. An exact check also has to pass. The CI job fails on any mismatch, case budget overrun, accuracy drop or aggregate token increase above 20% relative to `baseline.json`. Token counts use the tokenized prompt and decoded completion, including text after the first line. Judge tokens are reported separately. The initial three geography cases are a smoke suite. Review the example in ai.mjs before switching domains.
