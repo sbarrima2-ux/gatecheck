@@ -20,7 +20,7 @@ Copy or download the result. Share copies the demo URL without your input. Proce
 
 ## How it works
 
-Uses case-insensitive substring checks on recorded outputs. Refresh the fixture when your prompt changes.
+Use =paid for a whole reply or paid for a whole word. Matching ignores case and repeated spaces. A phrase can occur in a denial. Refresh recorded replies when prompts change.
 
 Run `node check.js cases.txt` to grade recorded outputs. Each line contains a name, expected phrase, actual reply, token count and limit separated by pipes. A mismatch or overrun exits with code 1. Make Checks a required status check to enforce passing results before merge.
 
