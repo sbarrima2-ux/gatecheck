@@ -1,0 +1,6 @@
+const assert = require('node:assert/strict')
+const analyze = require('./engine.js')
+assert.equal(analyze('a|ok|OK|10|10').failed,0)
+assert.equal(analyze('a|ok|no|11|10').failed,1)
+assert.throws(()=>analyze('a|ok|no|-1|10'))
+console.log('Gatecheck tests passed')
